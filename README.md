@@ -13,16 +13,27 @@ Reconstruction source for the Digital Vertise website, using the publicly access
 - `data/industries.json` — 148 Airtable industry records.
 - `data/countries.json` — 225 Airtable country records.
 - `migration/duda-preview-pages.json` — extracted preview homepage and migration inventory.
+- `cms/` — Git-backed AI-native CMS contract and collection definitions.
+- `scripts/validate-content.mjs` — content structure and SEO metadata validator.
 
 ## Build
 
 Requires Node.js 18+; no npm dependencies.
 
 ```sh
+node scripts/validate-content.mjs
 node build.mjs
 ```
 
 The build creates `dist/`, copies the source/data assets and generates static SEO pages from the Airtable records, plus `sitemap.xml` and `robots.txt`.
+
+## AI-native CMS
+
+The CMS is Git-backed and agent-first: JSON files in `data/` are the canonical content store, AI agents edit them through authorized GitHub tools/MCP, and the static generator publishes the site. This avoids a separate CMS subscription, database, always-on CMS server or paid AI API dependency.
+
+See [cms/README.md](cms/README.md), [cms/collections.json](cms/collections.json) and [cms/ai-agent-contract.md](cms/ai-agent-contract.md).
+
+A third-party provider's free-tier terms can change, so no vendor's future pricing can be guaranteed. The source, content and build remain portable as plain files and standard Node.js. Do not add a browser-based write dashboard until its authentication and authorization are designed; never expose GitHub write tokens in frontend code.
 
 ## Free hosting target
 
@@ -44,4 +55,4 @@ GitHub Pages is not the production target because GitHub's terms restrict using 
 
 ## Next verification
 
-Run the build, inspect generated routes against the original URL inventory, then connect Cloudflare Pages. Confirm custom-domain DNS before switching `digitalvertise.com`.
+Run the content validator and build, inspect generated routes against the original URL inventory, then connect Cloudflare Pages. Confirm custom-domain DNS before switching `digitalvertise.com`.
