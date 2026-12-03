@@ -1,0 +1,59 @@
+name: Task with ownership and attribution
+description: Track an assigned task and who actually performs and verifies it.
+title: "[Task]: "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: "Every task needs a named accountable assignee. Update actual contributors and evidence as work progresses."
+  - type: input
+    id: created_by
+    attributes:
+      label: Created by
+      description: Person or agent that opened this task.
+      placeholder: "e.g. ChatGPT / Moataz"
+    validations:
+      required: true
+  - type: input
+    id: assignee
+    attributes:
+      label: Assigned to
+      description: One named person or agent accountable for delivery.
+      placeholder: "e.g. Codex"
+    validations:
+      required: true
+  - type: textarea
+    id: worked_by
+    attributes:
+      label: Worked by
+      description: Actual contributors and what each one did. Update during execution; do not assume this is the assignee.
+      placeholder: "Name / agent — contribution — date"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Planned
+        - In progress
+        - Blocked
+        - Completed
+    validations:
+      required: true
+  - type: input
+    id: verified_by
+    attributes:
+      label: Verified by
+      description: Person or agent that checked the result. Use Pending until verified.
+      placeholder: "Pending"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and result
+      description: Link commits, PRs, workflow runs, deployments, screenshots, or other proof. State the outcome.
+      placeholder: "Commit / PR / workflow / deployment URL and result"
+    validations:
+      required: true
