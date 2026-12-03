@@ -5,7 +5,7 @@ const token = process.env.AIRTABLE_TOKEN;
 if (!token) throw new Error('AIRTABLE_TOKEN is required. Set it as a build-time secret; never expose it to browser code.');
 
 const collections = [
-  { id: 'services', baseId: process.env.AIRTABLE_SERVICES_BASE_ID, tableId: 'tbliqA9kQvSvUT697', expected: 54 },
+  { id: 'services', baseId: 'appGUDakzuDD04jYu', tableId: 'tbliqA9kQvSvUT697', expected: 54 },
   { id: 'sectors', baseId: 'appR2RWP2CFdcsp2n', tableId: 'tblSFKUsPg9CvOhNn', expected: 23 },
   { id: 'industries', baseId: 'apprn0XIfecaB2odX', tableId: 'tblboogWbAptHowib', expected: 148 },
   { id: 'countries', baseId: 'appmLa6pD8XdyhSTT', tableId: 'tbl2aUQ5bfCjzOBry', expected: 225 }
