@@ -2,16 +2,16 @@
 
 Airtable is the authoritative content CMS. The website is generated as static HTML at build time; there is no runtime CMS server and no Airtable request from visitors' browsers.
 
-## Collections
+## Selected Airtable collections
 
-| Collection | Airtable base | Table | Expected records |
+| Collection | Base ID | Table ID | Expected records |
 |---|---|---|---:|
-| Services | Set `AIRTABLE_SERVICES_BASE_ID` | `tbliqA9kQvSvUT697` | 54 |
+| Services | `appGUDakzuDD04jYu` | `tbliqA9kQvSvUT697` | 54 |
 | Sectors | `appR2RWP2CFdcsp2n` | `tblSFKUsPg9CvOhNn` | 23 |
 | Industries | `apprn0XIfecaB2odX` | `tblboogWbAptHowib` | 148 |
 | Countries | `appmLa6pD8XdyhSTT` | `tbl2aUQ5bfCjzOBry` | 225 |
 
-**Services base selection needs confirmation.** Two connected Airtable bases named WebsiteServices were found, each with 54 records. One schema includes a `PageID` field and the other does not. Set `AIRTABLE_SERVICES_BASE_ID` to the approved source after comparing them. The configured table ID is the one used by the earlier export; confirm it before first publish.
+The Services source is the primary `DV-WEBSITE-SERVICES` base and its `WebsiteServices` table. The duplicate Services base is not used.
 
 ## Local build
 
@@ -20,7 +20,6 @@ Requires Node.js 20+ and an Airtable Personal Access Token with read access to t
 PowerShell:
 ```powershell
 $env:AIRTABLE_TOKEN="pat..."
-$env:AIRTABLE_SERVICES_BASE_ID="app..."
 node scripts/sync-airtable.mjs
 node scripts/validate-content.mjs
 node build.mjs
@@ -30,16 +29,15 @@ The sync is read-only. It fetches all pages, checks expected record counts, and 
 
 ## Cloudflare Pages Free target
 
-Create a Cloudflare Pages project connected to this repository's `main` branch, then configure:
+When hosting is ready, connect this repository's `main` branch to Cloudflare Pages and configure:
 
 - Framework preset: None
 - Build command: `node scripts/sync-airtable.mjs && node scripts/validate-content.mjs && node build.mjs`
 - Build output directory: `dist`
 - Root directory: `/`
-- Environment variable `AIRTABLE_SERVICES_BASE_ID`: approved Services base ID
 - Secret `AIRTABLE_TOKEN`: Airtable read-only Personal Access Token
 
-Set the variables in Cloudflare's encrypted build environment. Never put the token in source files, client-side code, or `.env.example`.
+Store the token in Cloudflare's encrypted build environment. Never put it in source files, client-side code, or `.env.example`.
 
 The free hosting tier is the target, not a guarantee of unlimited future service. Review current Cloudflare Pages and Airtable Free limits before launch.
 
