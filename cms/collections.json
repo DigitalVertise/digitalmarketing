@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "storage": "git",
+  "format": "airtable-json-export",
+  "collections": [
+    {
+      "id": "services",
+      "label": "Services",
+      "file": "data/services.json",
+      "recordShape": "{ id, fields }",
+      "routeSource": [
+        "page_item_url",
+        "URL",
+        "Page URL"
+      ],
+      "titleSource": [
+        "Meta_Title",
+        "M-Meta-Title",
+        "H1-Hero-Header",
+        "Service"
+      ],
+      "descriptionSource": [
+        "Meta_Description",
+        "M-Meta-Description",
+        "Meta_Desc_partial"
+      ],
+      "purpose": "Service landing pages"
+    },
+    {
+      "id": "sectors",
+      "label": "Sectors",
+      "file": "data/sectors.json",
+      "recordShape": "{ id, fields }",
+      "routeSource": [
+        "page_item_url",
+        "URL",
+        "Page URL"
+      ],
+      "titleSource": [
+        "Meta_Title",
+        "M-Meta-Title",
+        "H1-Hero-Header",
+        "Sector"
+      ],
+      "descriptionSource": [
+        "Meta_Description",
+        "M-Meta-Description",
+        "Meta_Desc_partial"
+      ],
+      "purpose": "Sector landing pages"
+    },
+    {
+      "id": "industries",
+      "label": "Industries",
+      "file": "data/industries.json",
+      "recordShape": "{ id, fields }",
+      "routeSource": [
+        "page_item_url",
+        "URL",
+        "Page URL"
+      ],
+      "titleSource": [
+        "Meta_Title",
+        "M-Meta-Title",
+        "H1-Hero-Header",
+        "Industry"
+      ],
+      "descriptionSource": [
+        "Meta_Description",
+        "M-Meta-Description",
+        "Meta_Desc_partial"
+      ],
+      "purpose": "Industry landing pages"
+    },
+    {
+      "id": "countries",
+      "label": "Countries",
+      "file": "data/countries.json",
+      "recordShape": "{ id, fields }",
+      "routeSource": [
+        "page_item_url",
+        "URL",
+        "Page URL"
+      ],
+      "titleSource": [
+        "Meta_Title",
+        "M-Meta-Title",
+        "H1-Hero-Header",
+        "Country"
+      ],
+      "descriptionSource": [
+        "Meta_Description",
+        "M-Meta-Description",
+        "Meta_Desc_partial"
+      ],
+      "purpose": "Country landing pages"
+    }
+  ],
+  "publishing": {
+    "command": "node build.mjs",
+    "output": "dist/",
+    "type": "static-html"
+  },
+  "validation": {
+    "command": "node scripts/validate-content.mjs"
+  }
+}
