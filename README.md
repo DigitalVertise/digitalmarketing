@@ -16,6 +16,10 @@ Reconstruction source for the Digital Vertise website, using the publicly access
 - `cms/` — Git-backed AI-native CMS contract and collection definitions.
 - `scripts/validate-content.mjs` — content structure and SEO metadata validator.
 
+## Project ownership and work tracking
+
+Project and task ownership, actual contributors, verification, and evidence are mandatory. See [docs/WORK-ATTRIBUTION.md](docs/WORK-ATTRIBUTION.md). New GitHub tasks should use the task issue form in `.github/ISSUE_TEMPLATE/task.yml`.
+
 ## Build
 
 Requires Node.js 18+; no npm dependencies.
