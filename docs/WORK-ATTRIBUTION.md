@@ -37,3 +37,11 @@ Every task must identify:
 
 ## Existing work
 Do not retroactively guess who created or performed historical work. Populate historical contributors only when commit, PR, issue, workflow, or other reliable records identify them. Otherwise mark the contributor as unknown pending confirmation.
+
+## Initial attribution ledger
+
+| Date | Work | Contributor | Evidence | Verification |
+|---|---|---|---|---|
+| 2026-12-03 | Added this ownership standard and the GitHub task issue form | ChatGPT (OpenAI assistant), using the authorized GitHub integration | Commits `c0d4aab820c300a91d35deb0d9d2343d209bbbde` and `21f661962a60fb13ffd6ebc7a703b18bc0fb6d78` | Both files fetched back successfully after commit |
+
+Historical project creator and earlier contributors remain **Unknown — needs identification** until verified from repository history or other reliable records.
